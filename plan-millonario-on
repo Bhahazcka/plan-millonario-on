@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa Élite de Contacto Digital</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#14213d;--mut:#5b6678;--ac:#e07a1f;--tl:#0f8b8d;--ln:#d9e0ea;--ok:#1c8a4b;--no:#c0392b;--hd:#14213d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--card:#16233b;--ink:#eaf0fa;--mut:#9fb0c8;--ln:#2a3a57;--hd:#0a111e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:.2em 0 .5em}
+header{background:var(--hd);color:#fff;padding:22px 16px 14px;text-align:center}
+header h1{font-size:1.6rem;margin:0}header p{margin:.3em auto 10px;max-width:60ch;color:#c9d6ea}
+.pg{max-width:520px;margin:auto;height:10px;background:#ffffff26;border-radius:9px;overflow:hidden}
+.pg i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#pt{font-size:.85rem;color:#c9d6ea;margin-top:4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+nav button{flex:none;border:1px solid var(--ln);background:transparent;color:var(--ink);padding:9px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:.92rem}
+nav button.on{background:var(--tl);color:#fff;border-color:var(--tl)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:860px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:0 0 14px}
+.intro{border-left:6px solid var(--ac)}
+.tag{display:inline-block;background:var(--tl);color:#fff;border-radius:6px;padding:1px 9px;font-size:.82rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--tl) 14%,transparent)}
+.sc{overflow-x:auto}
+.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+.b.g{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.b:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--tl)}
+.car{min-height:150px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--ac)}
+.mal,.bien{border-radius:10px;padding:10px 12px;margin:8px 0}
+.mal{background:#c0392b1f;border-left:5px solid var(--no)}.bien{background:#1c8a4b1f;border-left:5px solid var(--ok)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px;width:100%}
+label.f{display:block;margin:8px 0;font-size:.92rem}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:#1c8a4b26}.opt.no{border-color:var(--no);background:#c0392b26}
+.fb{margin-top:8px;font-size:.93rem;color:var(--mut)}
+.big{font-size:1.9rem;font-weight:700;color:var(--ac);font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{border:1px solid var(--ln);border-radius:10px;padding:10px;text-align:center}
+details{border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.note{font-size:.88rem;color:var(--mut)}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:.88rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Programa Élite de Contacto Digital</h1>
+<p>Aprende paso a paso a captar, contactar y cerrar por WhatsApp en toda Latinoamérica.</p>
+<div class="pg"><i id="bar"></i></div><div id="pt">Tu avance: 0%</div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="inicio">
+<div class="c intro"><h2>Bienvenido al equipo</h2>
+<p>Somos 10 socios con una misión: reunir <b>20.000 personas nuevas</b> para contactar, y conversar con cada una con respeto y buena técnica. El programa tiene tres tácticas y un laboratorio diario donde aprendemos juntos de lo que nos pasa en la calle.</p></div>
+<div class="c"><h3>Tu semana</h3><div class="sc"><table>
+<tr><th>Cuándo</th><th>Qué hacemos</th><th>Táctica</th></tr>
+<tr><td>Lunes mañana</td><td>Minería de bases de datos: 2.000 contactos por socio</td><td>T2</td></tr>
+<tr><td>Martes a viernes, 8:30</td><td>Laboratorio de experiencias (30 min)</td><td>Lab</td></tr>
+<tr><td>Martes a viernes</td><td>Contacto uno a uno: 100 por socio, con CRM</td><td>T3</td></tr>
+<tr><td>Viernes tarde</td><td>Capacitación continua: comunicación, ventas y cierres</td><td>T1</td></tr>
+</table></div></div>
+<div class="c"><h3>Calculadora de metas</h3>
+<div class="grid">
+<label class="f">Socios<input id="n1" type="number" value="10" min="1"></label>
+<label class="f">Contactos por día<input id="n2" type="number" value="100" min="1"></label>
+<label class="f">Días de contacto por semana<input id="n3" type="number" value="4" min="1" max="7"></label>
+<label class="f">% que responde<input id="n4" type="number" value="25" min="1" max="100"></label>
+<label class="f">% de respuestas que cierra<input id="n5" type="number" value="8" min="1" max="100"></label>
+</div>
+<div class="grid" id="calc"></div>
+<p class="note">Los porcentajes son un punto de partida. Ajústalos con tus datos reales después de la primera semana.</p></div>
+</section>
+
+<section id="t1">
+<div class="c intro"><span class="tag">Táctica 1</span><h2>Formación de élite</h2>
+<p>Dos semanas de entrenamiento, 2 horas diarias, y luego refuerzo cada viernes. Pasa las tarjetas y marca cada práctica cuando la hayas hecho.</p></div>
+<div class="c"><div class="car" id="c1"></div><div class="dots" id="d1"></div>
+<div class="row"><button class="b g" id="p1">Anterior</button><button class="b" id="x1">Siguiente</button></div></div>
+<div class="c"><h3>Mis prácticas</h3><div id="l1"></div></div>
+</section>
+
+<section id="t2">
+<div class="c intro"><span class="tag">Táctica 2</span><h2>Manejo de bases de datos</h2>
+<p>Las bases salen de grupos de enlaces de WhatsApp, Facebook y otras comunidades. El lunes por la mañana convertimos esos grupos en una lista limpia y ordenada.</p></div>
+<div class="c"><h3>Los 5 pasos del lunes</h3><div class="car" id="c2"></div><div class="dots" id="d2"></div>
+<div class="row"><button class="b g" id="p2">Anterior</button><button class="b" id="x2">Siguiente</button></div></div>
+<div class="c"><h3>Limpiador de números</h3>
+<p class="note">Pega números (uno por línea o separados por comas). Quita duplicados, añade el código de país y separa los inválidos. Todo ocurre en tu navegador.</p>
+<label class="f">País<select id="pais"></select></label>
+<textarea id="raw" rows="5" placeholder="71234567&#10;+591 72345678&#10;0971234567"></textarea>
+<div class="row" style="margin-top:8px"><button class="b" id="lim">Limpiar</button><button class="b g" id="cp">Copiar válidos</button></div>
+<div class="grid" id="res"></div><textarea id="out" rows="4" readonly style="margin-top:8px"></textarea></div>
+<div class="c"><h3>Reglas para cuidar tu número</h3>
+<div id="l2"></div>
+<p class="note">Respeta las reglas de cada grupo. Escribe a pocas personas por hora, personaliza cada mensaje y ofrece siempre la opción de no recibir más. Así evitas bloqueos, y también cuidas la reputación del equipo.</p></div>
+</section>
+
+<section id="t3">
+<div class="c intro"><span class="tag">Táctica 3</span><h2>Contacto uno a uno</h2>
+<p>Meta diaria: 100 contactos por socio. Lo que cuenta es la calidad de cada conversación y el seguimiento en el CRM.</p></div>
+<div class="c"><h3>Embudo diario por socio</h3><div class="grid">
+<div class="k"><div class="big">100</div>contactos</div><div class="k"><div class="big">25</div>respuestas</div>
+<div class="k"><div class="big">12</div>conversaciones</div><div class="k"><div class="big">4</div>citas</div><div class="k"><div class="big">1-2</div>cierres</div></div>
+<p class="note">Cifras de referencia que se validan con los primeros datos.</p></div>
+<div class="c"><h3>Mensajes: antes y después</h3><div class="car" id="c3"></div><div class="dots" id="d3"></div>
+<div class="row"><button class="b g" id="p3">Anterior</button><button class="b" id="x3">Siguiente</button></div></div>
+<div class="c"><h3>Seguimiento y CRM</h3><div class="sc"><table>
+<tr><th>Toque</th><th>Cuándo</th><th>Objetivo</th></tr>
+<tr><td>1</td><td>Día 0</td><td>Presentarte y abrir conversación</td></tr>
+<tr><td>2</td><td>Día 2</td><td>Aportar un dato útil o un audio corto</td></tr>
+<tr><td>3</td><td>Día 5</td><td>Invitar a una presentación breve</td></tr>
+<tr><td>4</td><td>Día 10</td><td>Cierre amable: “¿lo dejamos para más adelante?”</td></tr></table></div>
+<p><b>Estados del CRM:</b> Nuevo, Contactado, Respondió, Interesado, Cita, Cerrado, Seguimiento largo. Anota siempre la objeción principal.</p></div>
+<div class="c"><h3>Simulador de objeciones</h3><div id="sim"></div></div>
+<div class="c"><h3>Mi lista de la táctica</h3><div id="l3"></div></div>
+</section>
+
+<section id="lab">
+<div class="c intro"><span class="tag">Laboratorio diario</span><h2>Laboratorio de experiencias</h2>
+<p>Cada día, antes de contactar, el equipo se reúne 30 minutos. Cada socio cuenta qué le pasó, y entre todos encuentran la mejor salida. Nadie queda con dudas.</p></div>
+<div class="c"><h3>Agenda de 30 minutos</h3><div class="sc"><table>
+<tr><th>Min</th><th>Actividad</th></tr>
+<tr><td>5</td><td>Ronda rápida: cómo amanecimos y cuál fue ayer mi mejor y mi peor conversación</td></tr>
+<tr><td>15</td><td>Tres casos reales: qué pasó, qué dije y qué respondió la persona</td></tr>
+<tr><td>7</td><td>Solución en grupo: cada uno propone una respuesta, elegimos la mejor</td></tr>
+<tr><td>3</td><td>Compromiso del día: cada socio dice qué va a probar hoy</td></tr></table></div></div>
+<div class="c"><h3>Mi ficha de experiencia</h3>
+<label class="f">¿Qué situación pasó?<textarea id="f1" rows="2"></textarea></label>
+<label class="f">¿Qué respondí yo?<textarea id="f2" rows="2"></textarea></label>
+<label class="f">¿Qué solución encontró el grupo?<textarea id="f3" rows="2"></textarea></label>
+<div class="row"><button class="b" id="fa">Guardar ficha</button><button class="b g" id="fc">Copiar todas</button></div>
+<div id="fl"></div></div>
+<div class="c"><h3>Situaciones inesperadas y cómo salir</h3>
+<details><summary>“¿De dónde sacaste mi número?”</summary><p>Di la verdad con calma: “Te encontré en el grupo tal. Tienes derecho a preguntar. Si prefieres que no te escriba más, te saco de mi lista ahora mismo”. Cumple lo que prometes.</p></details>
+<details><summary>Responde con un audio largo o con enojo</summary><p>Escucha completo, agradece y responde a lo que dijo, no a lo que esperabas. Si está molesto, disculpa breve y ofrece cerrar la conversación.</p></details>
+<details><summary>Pregunta el precio de inmediato</summary><p>Responde claro, sin esconderlo, y agrega valor: “Te lo digo con gusto. Para recomendarte bien, ¿qué te gustaría lograr?”.</p></details>
+<details><summary>Se quedó en visto</summary><p>No insistas el mismo día. Espera al toque 2 con algo útil. Si no responde en los 4 toques, pásalo a seguimiento largo.</p></details>
+<details><summary>Te bloquearon o te reportaron</summary><p>Para y cuéntalo en el laboratorio. Revisa tu ritmo, tu primer mensaje y si ofrecías una salida. Baja el volumen por hoy y mejora el texto.</p></details>
+<details><summary>Dice “lo consulto con mi pareja”</summary><p>Facilita: “Claro, es una gran decisión. ¿Quieres que les mande un resumen de 1 minuto para verlo juntos? ¿Hablamos mañana a las 7?”.</p></details></div>
+<div class="c"><h3>Mi lista del laboratorio</h3><div id="l4"></div></div>
+</section>
+
+<section id="latam">
+<div class="c intro"><h2>Situaciones reales en LATAM</h2>
+<p>Son tendencias frecuentes, no reglas fijas. Valídalas con tus propias conversaciones.</p></div>
+<div class="row" id="flt" style="margin-bottom:10px"></div><div id="lat"></div>
+</section>
+
+<section id="quiz">
+<div class="c intro"><h2>Mini-quiz final</h2><p>Cinco preguntas para comprobar lo aprendido.</p></div>
+<div id="qz"></div><div class="c" id="qs" style="display:none"></div>
+</section>
+</main>
+<footer>Programa educativo del equipo de Ernesto Salguero.<br>Material de formación interna. Úsalo con respeto y ética.</footer>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var st={};try{st=JSON.parse(localStorage.getItem("pe2")||"{}")}catch(e){}
+function sv(){try{localStorage.setItem("pe2",JSON.stringify(st))}catch(e){}}
+var T=[["inicio","Inicio"],["t1","Táctica 1"],["t2","Táctica 2"],["t3","Táctica 3"],["lab","Laboratorio"],["latam","LATAM"],["quiz","Quiz"]];
+var nav=$("#nav");
+T.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[1];b.onclick=function(){show(t[0])};b.dataset.t=t[0];nav.appendChild(b)});
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==id)});
+nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t==id)});window.scrollTo(0,0)}
+show("inicio");
+
+function prog(){var a=document.querySelectorAll(".ckb"),n=0;a.forEach(function(c){if(c.checked)n++});
+var p=a.length?Math.round(n*100/a.length):0;$("#bar").style.width=p+"%";$("#pt").textContent="Tu avance: "+p+"%"}
+function ckl(id,key,items){var h="";items.forEach(function(t,i){h+='<label class="ck"><input type="checkbox" class="ckb" data-k="'+key+i+'"'+(st[key+i]?" checked":"")+'><span>'+t+'</span></label>'});
+$(id).innerHTML=h;$(id).querySelectorAll("input").forEach(function(c){c.onchange=function(){st[c.dataset.k]=c.checked;sv();prog()}})}
+
+function car(n,items){var i=0,c=$("#c"+n),d=$("#d"+n);
+function r(){c.innerHTML=items[i];d.innerHTML=items.map(function(_,k){return'<i class="'+(k==i?"on":"")+'"></i>'}).join("");
+$("#p"+n).disabled=i==0;$("#x"+n).disabled=i==items.length-1}
+$("#p"+n).onclick=function(){if(i>0){i--;r()}};$("#x"+n).onclick=function(){if(i<items.length-1){i++;r()}};r()}
+
+function cal(){var a=+$("#n1").value||0,b=+$("#n2").value||0,d=+$("#n3").value||0,r=(+$("#n4").value||0)/100,z=(+$("#n5").value||0)/100;
+var w=a*b*d,rs=Math.round(w*r),cl=Math.round(rs*z),wk=w?(20000/w).toFixed(1):"-";
+$("#calc").innerHTML=[[w.toLocaleString("es"),"contactos por semana"],[wk,"semanas que dura una base de 20.000"],[rs.toLocaleString("es"),"respuestas por semana"],[cl.toLocaleString("es"),"cierres por semana"]].map(function(x){return'<div class="k"><div class="big">'+x[0]+'</div>'+x[1]+'</div>'}).join("")}
+document.querySelectorAll("#n1,#n2,#n3,#n4,#n5").forEach(function(e){e.oninput=cal});cal();
+
+/* T1 */
+var m1=[["Oratoria","Voz clara, ritmo pausado, mirada a cámara y una presentación tuya en 60 segundos.","Grábate en video y mírate sin sonido y con sonido."],
+["Comunicación digital","Mensajes cortos, un solo tema, audios de menos de 45 segundos y horarios respetuosos.","Redacta tres mensajes de apertura propios."],
+["Ventas consultivas","Pregunta antes de ofrecer. Descubre qué necesita la persona y después conecta tu propuesta.","Role play en parejas: uno vende, otro observa."],
+["Objeciones","Una objeción es una pregunta disfrazada. Escucha, valida y responde con calma.","Practica las cuatro objeciones del simulador."],
+["Cierres","Alternativa, resumen y siguiente paso claro. Sin presionar, con firmeza amable.","Cierra una venta ficticia en menos de 3 minutos."],
+["Ventas digitales","WhatsApp Business, catálogo, estados, etiquetas y respuestas rápidas bien configuradas.","Monta tu perfil profesional completo."]];
+car(1,m1.map(function(m,i){return"<h3>"+(i+1)+". "+m[0]+"</h3><p>"+m[1]+"</p><p><b>Práctica:</b> "+m[2]+"</p>"}));
+ckl("#l1","a",m1.map(function(m){return m[2]}));
+
+/* T2 */
+var m2=[["Elige los grupos","Prioriza grupos activos y afines a tu oferta: emprendimiento, salud, empleo, comunidades locales. Mejor 5 grupos buenos que 50 muertos."],
+["Reúne los contactos","Anota los números que el grupo permite ver o que los miembros comparten, y respeta las reglas de cada comunidad. Registra de qué grupo viene cada contacto."],
+["Limpia","Quita duplicados y números incompletos, y agrega el código de país. Usa el limpiador de esta página."],
+["Segmenta","Etiqueta por país, ciudad, interés y grupo de origen. Así tu primer mensaje puede mencionar algo en común."],
+["Carga al CRM","Sube la lista, asigna 2.000 contactos por socio y deja listo el estado Nuevo. Lunes a las 12:30 todo debe estar cargado."]];
+car(2,m2.map(function(m,i){return"<h3>Paso "+(i+1)+": "+m[0]+"</h3><p>"+m[1]+"</p>"}));
+var P=[["Bolivia","591",8,"67"],["Colombia","57",10,"3"],["Perú","51",9,"9"],["México","52",10,""],["Ecuador","593",9,"9"],["Chile","56",9,"9"]];
+$("#pais").innerHTML=P.map(function(p,i){return'<option value="'+i+'">'+p[0]+" (+"+p[1]+")</option>"}).join("");
+var val=[];
+$("#lim").onclick=function(){var p=P[+$("#pais").value],seen={},ok=[],bad=0,dup=0;
+$("#raw").value.split(/[\n,;]+/).forEach(function(x){var d=x.replace(/\D/g,"");if(!d)return;
+if(d.indexOf(p[1])==0&&d.length==p[1].length+p[2])d=d.slice(p[1].length);d=d.replace(/^0+/,"");
+if(d.length!=p[2]){bad++;return}if(seen[d]){dup++;return}seen[d]=1;ok.push("+"+p[1]+d)});
+val=ok;$("#out").value=ok.join("\n");
+$("#res").innerHTML=[[ok.length,"válidos"],[dup,"duplicados"],[bad,"inválidos"]].map(function(x){return'<div class="k"><div class="big">'+x[0]+'</div>'+x[1]+'</div>'}).join("")};
+$("#cp").onclick=function(){try{navigator.clipboard.writeText(val.join("\n"));this.textContent="Copiado"}catch(e){$("#out").select()}};
+ckl("#l2","b",["Presento quién soy en la primera línea","Menciono de dónde tengo el contacto","Ofrezco una salida: “si prefieres que no te escriba, me dices”","Escribo a pocas personas por hora, no en ráfaga","Nunca envío el mismo texto idéntico a todos"]);
+
+/* T3 */
+var m3=[["Hola amigo, ¿quieres ganar dinero?","Hola Carla, soy Marcelo. Te escribo porque estamos en el mismo grupo de emprendedoras de La Paz. Converso con personas que buscan un ingreso extra desde el celular. ¿Te interesa o prefieres que no te escriba?","Se presenta, da contexto y deja una salida."],
+["Te mando toda la información (cinco PDF)","¿Te cuento en un audio de 40 segundos cómo funciona o lo prefieres por escrito?","Pregunta cómo quiere recibir. No satura."],
+["¿Ya viste mi mensaje?","Hola Carla, ayer te escribí y no quiero ser pesado. Te dejo una idea corta que le sirvió a otra emprendedora. ¿Te la comparto?","Aporta valor en lugar de reclamar."],
+["¿Entonces te afilias o no?","¿Prefieres empezar esta semana con el paquete básico o tomarte unos días para ver el video? Cualquiera de las dos va bien y te acompaño.","Alternativa de cierre y siguiente paso claro."]];
+car(3,m3.map(function(m){return'<div class="mal"><b>Evita:</b> '+m[0]+'</div><div class="bien"><b>Mejor:</b> '+m[1]+'</div><p class="note">'+m[2]+'</p>'}));
+var O=[["“No tengo tiempo”",[["Todos tenemos 24 horas.",0,"Suena a regaño y cierra la puerta."],["Te entiendo. Por eso se trabaja 30 minutos al día desde el celular. ¿Te queda mejor en la mañana o en la noche?",1,"Valida, reduce el esfuerzo y propone dos opciones."],["Entonces nunca vas a progresar.",0,"Presiona y ofende."]]],
+["“No tengo plata”",[["Gracias por decírmelo con sinceridad. Mucha gente busca justo un ingreso extra. ¿Quieres ver primero, sin compromiso, cómo se arranca con poco?",1,"Agradece, normaliza y ofrece un paso pequeño."],["Es una excusa, pide prestado.",0,"Irrespetuoso y mala idea financiera."],["Ok, entonces no.",0,"Abandona sin explorar."]]],
+["“¿Es una pirámide?”",[["No, eso es mentira de la gente.",0,"Descalifica la duda en vez de responderla."],["Es bueno que preguntes. Revisa con calma cómo se paga: lo que cuenta es la venta de productos reales. Te explico el plan y tú juzgas, ¿te parece?",1,"Honesto, transparente y deja decidir."],["Mejor no respondo eso.",0,"Genera más desconfianza."]]],
+["“¿De dónde sacaste mi número?”",[["Está en internet.",0,"Evasivo y poco ético."],["Tienes razón en preguntar. Te encontré en el grupo de emprendedores. Si prefieres que no te escriba, te borro de mi lista ahora mismo.",1,"Transparente y respeta su decisión."],["No importa, escucha la oferta.",0,"Ignora su derecho."]]]];
+var sh="";O.forEach(function(o,i){sh+="<h3>"+o[0]+"</h3>";o[1].forEach(function(r,j){sh+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+r[0]+"</button>"});sh+='<div class="fb" id="fb'+i+'"></div>'});
+$("#sim").innerHTML=sh;
+document.querySelectorAll("#sim .opt").forEach(function(b){b.onclick=function(){var r=O[b.dataset.i][1][b.dataset.j];
+b.classList.add(r[1]?"ok":"no");$("#fb"+b.dataset.i).textContent=(r[1]?"Muy bien. ":"Cuidado. ")+r[2]}});
+ckl("#l3","c",["Revisé mi perfil de WhatsApp Business","Escribí mi mensaje de apertura","Practiqué las 4 objeciones","Conozco los estados del CRM","Hice mis 100 contactos de hoy"]);
+
+/* Lab */
+var fl=st.fichas||[];
+function rf(){$("#fl").innerHTML=fl.map(function(f,i){return'<details open><summary>Ficha '+(i+1)+'</summary><p><b>Situación:</b> '+esc(f[0])+'<br><b>Mi respuesta:</b> '+esc(f[1])+'<br><b>Solución del grupo:</b> '+esc(f[2])+"</p></details>"}).join("")}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+$("#fa").onclick=function(){var a=[$("#f1").value,$("#f2").value,$("#f3").value];if(!a[0].trim())return;
+fl.push(a);st.fichas=fl;sv();["#f1","#f2","#f3"].forEach(function(x){$(x).value=""});rf()};
+$("#fc").onclick=function(){try{navigator.clipboard.writeText(fl.map(function(f,i){return"Ficha "+(i+1)+"\nSituación: "+f[0]+"\nMi respuesta: "+f[1]+"\nSolución: "+f[2]}).join("\n\n"));this.textContent="Copiado"}catch(e){}};rf();
+ckl("#l4","d",["Llegué puntual al laboratorio","Conté al menos una experiencia","Aporté una solución a un compañero","Anoté mi compromiso del día"]);
+
+/* LATAM */
+var L=[["Bolivia","En El Alto o La Paz muchas personas contestan al final del día o con audios. Escribir a las 7 de la mañana puede caer mal.","Escribe entre 9:00 y 12:00 o entre 18:00 y 20:00. Trato respetuoso y mensajes cálidos."],
+["Colombia","La gente suele responder rápido y con amabilidad, pero pide “la información” enseguida.","Ten lista una versión de tres líneas con valor y confirma si quiere más detalle."],
+["Perú","Hay desconfianza por esquemas fraudulentos del pasado. Preguntan por el nombre de la empresa y su registro.","Da el nombre real, tus datos y evidencia verificable. No prometas ingresos."],
+["México","Reciben muchos mensajes de venta y dicen “no me interesa” rápido.","Mensaje muy corto, personalizado y con una pregunta de permiso: “¿te puedo compartir algo breve?”"],
+["Ecuador","Los estados y los audios funcionan bien. Desconfían de pagos antes de entender el producto.","Habla primero del beneficio, deja probar o ver y evita pedir dinero en el primer contacto."],
+["Chile","Valoran la claridad y no les gusta la insistencia.","Sé directo y breve. Respeta un “no” con elegancia y deja la puerta abierta."]];
+var fc="Todos";
+function rl(){$("#flt").innerHTML=["Todos"].concat(L.map(function(x){return x[0]})).map(function(p){return'<button class="b '+(p==fc?"":"g")+'" data-p="'+p+'">'+p+"</button>"}).join("");
+$("#flt").querySelectorAll("button").forEach(function(b){b.onclick=function(){fc=b.dataset.p;rl()}});
+$("#lat").innerHTML=L.filter(function(x){return fc=="Todos"||x[0]==fc}).map(function(x){return'<div class="c"><h3>'+x[0]+'</h3><p><b>Situación:</b> '+x[1]+'</p><p><b>Qué hacer:</b> '+x[2]+"</p></div>"}).join("")}
+rl();
+
+/* Quiz */
+var Q=[["¿Cuántos contactos nuevos hace cada socio por día en la táctica 3?",["20","100","667"],1],
+["¿Cuándo se reúnen los 20.000 contactos?",["El lunes por la mañana","Cada noche","Solo los viernes"],0],
+["¿Cuál es el mejor primer mensaje?",["Uno que se presenta, da contexto y ofrece una salida","Uno largo con todos los precios","El mismo texto copiado a todos"],0],
+["¿Para qué sirve el laboratorio diario?",["Para evaluar quién vende menos","Para aprender juntos de experiencias reales","Para repartir contactos"],1],
+["Si te preguntan de dónde sacaste su número, ¿qué haces?",["Decir la verdad y ofrecer borrarlo","Decir que está en internet","Ignorar la pregunta"],0]];
+var sc=0,ans=0;
+$("#qz").innerHTML=Q.map(function(q,i){return'<div class="c"><h3>'+(i+1)+". "+q[0]+"</h3>"+q[1].map(function(o,j){return'<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+"</button>"}).join("")+"</div>"}).join("");
+document.querySelectorAll("#qz .opt").forEach(function(b){b.onclick=function(){var p=b.parentNode;if(p.dataset.d)return;p.dataset.d=1;ans++;
+var i=+b.dataset.i,j=+b.dataset.j;if(j==Q[i][2]){sc++;b.classList.add("ok")}else{b.classList.add("no");p.querySelectorAll(".opt")[Q[i][2]].classList.add("ok")}
+if(ans==Q.length){var s=$("#qs");s.style.display="block";s.innerHTML='<div class="big">'+sc+" / "+Q.length+"</div><p>"+(sc>=4?"Excelente. Estás listo para el laboratorio.":"Buen comienzo. Repasa las tácticas y vuelve a intentarlo.")+"</p>"}}});
+prog();
+</script>
+</body>
+</html>
